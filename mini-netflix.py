@@ -1,13 +1,10 @@
-
-
-
 MOVIES = [
                         {
                             "title": "Kpop Demon Hunters",
                             "year": 2025,
                             "genre": "animation, musical, action",
                             "summary": "An animated musical-action adventure where a grieving detective and a band of performers battle supernatural forces.",
-                            "poster": "https://via.placeholder.com/400x225.png?text=Kpop+Demon+Hunters",
+                            "poster": "https://via.placeholder.com/300x450.png?text=Kpop+Demon+Hunters+2025",
                             "url": "https://youtu.be/3JTVQTk36R8"
                         },
                         {
@@ -15,7 +12,7 @@ MOVIES = [
                             "year": 2006,
                             "genre": "animation, sports, comedy, family",
                             "summary": "Hotshot rookie racer Lightning McQueen gets stranded in the forgotten town of Radiator Springs on his way to the Piston Cup Championship.",
-                            "poster": "https://via.placeholder.com/400x225.png?text=Cars",
+                            "poster": "https://via.placeholder.com/300x450.png?text=Cars+2006",
                             "url": "https://www.youtube.com/watch?v=W_H7_tDHFE8"
                         },
                         {
@@ -23,7 +20,7 @@ MOVIES = [
                             "year": 2003,
                             "genre": "animation, adventure, family, drama",
                             "summary": "An overly cautious clownfish, Marlin, must overcome his fears and travel across the ocean to rescue his son, Nemo.",
-                            "poster": "https://via.placeholder.com/400x225.png?text=Finding+Nemo",
+                            "poster": "https://via.placeholder.com/300x450.png?text=Finding+Nemo+2003",
                             "url": "https://www.youtube.com/watch?v=9oQ628Seb9w"
                         },
                         {
@@ -31,7 +28,7 @@ MOVIES = [
                             "year": 2001,
                             "genre": "animation, fantasy, adventure",
                             "summary": "A young girl enters a mysterious spirit world and must find a way to save her parents and return home.",
-                            "poster": "https://via.placeholder.com/400x225.png?text=Spirited+Away",
+                            "poster": "https://via.placeholder.com/300x450.png?text=Spirited+Away+2001",
                             "url": "https://www.youtube.com/watch?v=ByXuk9QqQkk"
                         },
                         {
@@ -39,7 +36,7 @@ MOVIES = [
                             "year": 2004,
                             "genre": "animation, action, family",
                             "summary": "A family of undercover superheroes, trying to live a quiet suburban life, are forced into action to save the world.",
-                            "poster": "https://via.placeholder.com/400x225.png?text=The+Incredibles",
+                            "poster": "https://via.placeholder.com/300x450.png?text=The+Incredibles+2004",
                             "url": "https://www.youtube.com/watch?v=eZbzbC9285I"
                         },
                         {
@@ -47,7 +44,7 @@ MOVIES = [
                             "year": 2008,
                             "genre": "animation, sci-fi, romance, family",
                             "summary": "A small waste-collecting robot inadvertently embarks on a space journey that will decide the fate of mankind.",
-                            "poster": "https://via.placeholder.com/400x225.png?text=Wall-E",
+                            "poster": "https://via.placeholder.com/300x450.png?text=Wall-E+2008",
                             "url": "https://www.youtube.com/watch?v=ZisWjdjs-gM"
                         },
                         {
@@ -55,7 +52,7 @@ MOVIES = [
                             "year": 2010,
                             "genre": "animation, adventure, family",
                             "summary": "A young Viking befriends a dragon, challenging his tribe's traditions and changing the world for both humans and dragons.",
-                            "poster": "https://via.placeholder.com/400x225.png?text=How+to+Train+Your+Dragon",
+                            "poster": "https://via.placeholder.com/300x450.png?text=How+to+Train+Your+Dragon+2010",
                             "url": "https://www.youtube.com/watch?v=Gf8uV4G1nNo"
                         },
                         {
@@ -63,7 +60,7 @@ MOVIES = [
                             "year": 2016,
                             "genre": "animation, comedy, family, crime",
                             "summary": "In a city of anthropomorphic mammals, a rookie bunny cop and a cynical con artist fox must work together to uncover a conspiracy.",
-                            "poster": "https://via.placeholder.com/400x225.png?text=Zootopia",
+                            "poster": "https://via.placeholder.com/300x450.png?text=Zootopia+2016",
                             "url": "https://www.youtube.com/watch?v=jWM0ct-OLsM"
                         },
                         {
@@ -71,7 +68,7 @@ MOVIES = [
                             "year": 2017,
                             "genre": "animation, family, musical, fantasy",
                             "summary": "A young boy dreams of becoming a musician and enters the Land of the Dead to learn his family's history.",
-                            "poster": "https://via.placeholder.com/400x225.png?text=Coco",
+                            "poster": "https://via.placeholder.com/300x450.png?text=Coco+2017",
                             "url": "https://www.youtube.com/watch?v=Rvr68u6k5sI"
                         },
                         {
@@ -79,7 +76,7 @@ MOVIES = [
                             "year": 2018,
                             "genre": "animation, action, adventure, sci-fi",
                             "summary": "Teen Miles Morales becomes Spider-Man and joins other Spider-People from alternate universes to stop a threat to all realities.",
-                            "poster": "https://via.placeholder.com/400x225.png?text=Spider-Man+Into+the+Spider-Verse",
+                            "poster": "https://via.placeholder.com/300x450.png?text=Spider-Man%3A+Into+the+Spider-Verse+2018",
                             "url": "https://www.youtube.com/watch?v=vM6R8WnLa4E"
                         }
                     ]
@@ -87,6 +84,7 @@ MOVIES = [
 import streamlit as st
 import os
 import json
+
 
 st.set_page_config(page_title='Mini Netflix', layout='wide')
 st.title('Mini Netflix')
@@ -121,7 +119,10 @@ except Exception:
     ratings = {}
                     
 for movie in filtered:
-                        st.image(movie["poster"], use_container_width=True)
+                        # Use the movie poster if provided; otherwise fall back to the placeholder
+                        poster_val = (movie.get("poster") or "").strip()
+                        poster_to_show = poster_val if poster_val else PLACEHOLDER_POSTER
+                        st.image(poster_to_show, use_container_width=True)
                         st.subheader(f"{movie['title']} ({movie['year']})")
                         st.caption(movie["summary"])
                     
@@ -153,6 +154,10 @@ for movie in filtered:
                             try:
                                 with open(RATINGS_FILE, "w", encoding="utf-8") as f:
                                     json.dump(ratings, f, indent=2, ensure_ascii=False)
+                                st.success(f"Recorded rating {user_rating} for {title_key}")
+                            except Exception as e:
+                                st.error(f"Could not save rating: {e}")
+                                
                                 st.success(f"Recorded rating {user_rating} for {title_key}")
                             except Exception as e:
                                 st.error(f"Could not save rating: {e}")
